@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be",
-      "source": {
-        "revision": "80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
-        "path": "README.md",
-        "sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a",
-        "authors": [
-          "Maiken Gravgaard",
-          "Ying Wai Lee"
-        ],
-        "locator": "Section 2.1, printed and PDF page 7, the paragraph after Theorem 2.3 and before Corollary 2.4 that asks about the necessity of condition (2.2).",
-        "prior_credit": "Gravgaard and Lee posed this question following Theorem 2.3, where they prove coverage under both the diameter and adjacent-threshold conditions. Gravgaard 与 Lee 在定理 2.3 后提出此问，并在该定理中证明了同时满足直径及相邻下界间距条件时的覆盖结论。"
-      },
       "reading": {
         "en": {
           "statement": "For each integer $k\\ge 2$, let $L_{\\ge k}$ be the set of real numbers $x\\in(0,1]$ whose Lüroth digits are all at least $k$. That is, $x\\in L_{\\ge k}$ precisely when there is a sequence of integers $d_i\\ge k$ such that $$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ with the empty product equal to one.\n\nUnder the total diameter assumption, does the Minkowski sum always cover every residue class modulo one? In symbols, does $$L_{\\ge k_1}+\\cdots+L_{\\ge k_n}\\equiv\\mathbb R\\pmod 1$$ hold? Equivalently, for every $r\\in\\mathbb R$, must there exist for each $j$ a number $x_j\\in L_{\\ge k_j}$ and an integer $m$ with $\\sum_{j=1}^{n}x_j=r+m$?",
@@ -36,7 +23,44 @@
           "title": "总直径大于一的吕罗特和集能否覆盖所有模一剩余类",
           "value": "本题考察各加数分别限制吕罗特数字下界时，有限和集的直径是否足以保证模一全覆盖。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 等于零由正性排除。单项阈值二的直径等于一，单项阈值更大时直径小于一，均在严格前提之外。若合法族中有阈值二，对其他项任取合法加数后，阈值二的集合 (0,1] 能代表剩余的模一类。零可以作为代表元，零不能作为吕罗特加数。",
+        "correspondence": {
+          "conclusion": "每个实数 r 都有一族合法吕罗特加数，其和与 r 相差某个整数。每个加数可以独立选取满足其阈值要求的无限数字序列。",
+          "correspondence": "Fin n 把原文的一至 n 改为零至 n 减一。lurothTerm 对每一位使用恰好在该位之前的因子，HasSum 表示该级数收敛到成员实数。总直径、实数代表元和整数平移分别保持原式的严格关系、全称量词及存在量词。",
+          "definitions": "第 4 页第 1.2 节给出 (0,1] 上的唯一吕罗特展开，第 5 至 6 页定义允许数字集合及下界集。第 1 至 2 页定义闵可夫斯基和以及以整数平移表达的模一同余。第 7 页给出和集直径与 (2.1) 左端的关系。https://arxiv.org/pdf/2506.12513v2#page=2 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7",
+          "hypotheses": "对任意非空有限族，每项阈值为至少二的整数，求和所得的实数直径严格大于一。阈值允许重复和任意排列，允许排序后仍有超过 (2.2) 上界的相邻对。",
+          "reviewer": "site-review-kCh3QHLDi4copdHl5u3Bn8hhVtwSaDIwP5C2osi156I",
+          "scope": "按冻结 README、Target、管理回读和随附固定论文版本核对陈述、来源与归功。开放状态的依据截至该 arXiv 版本。静态核对覆盖语义、逐字锚点及评审请求格式。",
+          "source_statement": "Gravgaard 与 Lee 在 arXiv:2506.12513v2 第 2.1 节第 7 页，定理 2.3 后、推论 2.4 前，询问 (2.1) 的和严格大于一时形如 (2.2) 的条件是否仍有必要。冻结 README 第 5、7、11、15 行将其表为直径条件能否单独推出模一覆盖。https://arxiv.org/pdf/2506.12513v2#page=7"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用有限和积、实数序和 HasSum。语义核对还使用允许数字的几何界、论文的无限展开唯一性及其模一约定。论文定理 2.3 使用 Astels 的求和结果，并依赖相邻阈值条件。所核材料支持该版本的开放状态。",
+        "domains": "正整数 n，有限索引上的自然数阈值和实数加数，取值至少为阈值的自然数无限序列，任意实数代表元及任意整数平移。阈值和数字在共同的最低值二以上，整数域与自然数域的表示等价。",
+        "evidence": {
+          "audit_sha256": "6f74fdb06d2ea18010acbc1f3556e6e70ef2bc8e21a15a3e6fa25ad8b327a5b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "881ee243248fb54fe022740f6f1fcdf023791cc977541fd4148d0e1ddf1e2ef3"
+        },
+        "nonvacuity": "三个阈值三的直径和为五分之六。论文给出的阈值 3、4、5、9、245 的直径和为 4435353227 除以 4435302905，严格大于一，最后一对超过间距上界 101。",
+        "preparer": "site-publication-80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
+        "reviewer": "site-review-kCh3QHLDi4copdHl5u3Bn8hhVtwSaDIwP5C2osi156I",
+        "source_sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a",
+        "target_digest": "ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be"
+      },
+      "source": {
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.1, printed and PDF page 7, the paragraph after Theorem 2.3 and before Corollary 2.4 that asks about the necessity of condition (2.2).",
+        "path": "README.md",
+        "prior_credit": "Gravgaard and Lee posed this question following Theorem 2.3, where they prove coverage under both the diameter and adjacent-threshold conditions. Gravgaard 与 Lee 在定理 2.3 后提出此问，并在该定理中证明了同时满足直径及相邻下界间距条件时的覆盖结论。",
+        "revision": "80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
+        "sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a"
+      },
+      "state": "ready",
+      "target_digest": "ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be"
     }
   }
 }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空族由 n 的正性排除。单项族属于量词的域，再由直径前提决定是否触发结论。阈值二属于允许的最小端点。",
+      "clause": "threshold-family",
+      "conclusion": "域的对应保持项数、重复值和各项阈值。求和及选择加数都使用同一个有限索引类型。",
+      "definitions": "Fin n 的元素对应原文从一到 n 的项，把 Lean 的索引加一即得到原下标。函数给出整族阈值，容许多个索引取同一值。",
+      "dependencies": "使用自然数序、有限索引及函数。将自然数标签加一得到原文标签，相同标签上的实数值通过重编号保持。",
+      "hypotheses": "目标先要求 0 < n，再对每个索引要求 2 ≤ k i。原题的整数在这两个下界下均为自然数，来回转换保值。",
+      "nonvacuity": "取 n 为三，各阈值等于三，则阈值条件成立且总直径为五分之六，从而整个假设链可同时满足。",
+      "quantifiers": "先全称量化项数 n，再全称量化每个有限索引到其阈值的函数 k。涵盖所有正整数项数及每个允许的阈值族。",
+      "scope_and_credit": "README 第 15 行首句及 Target 第 14 至 15 行逐字命中。有限族和每项至少二来自 Gravgaard 与 Lee 定理 2.3 的量化域及后接原问。https://arxiv.org/pdf/2506.12513v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零号项的空积为一，因此首项为首位数字的倒数。下一项恰在分母加入首位数字乘首位数字减一。",
+      "clause": "luroth-series",
+      "conclusion": "重编号后每一项与 README 及论文的吕罗特展开一致。前 i 位因子全部出现，当前位只贡献自身的数字因子。",
+      "definitions": "Lean 的第 i 位对应论文第 i 加一位。Finset.range i 正好包含所有较早的索引，分母是当前数字乘较早各位的数字与其减一的乘积。",
+      "dependencies": "用有限区间的乘积和自然数到实数的嵌入。任意合法数字序列的第 i 项至多为二的 i 加一次方的倒数，故级数绝对收敛。",
+      "hypotheses": "在成员测试实际使用的数字上，每位至少为二，实数分母严格为正。减一在实数域执行，与正整数因子的值相同。",
+      "nonvacuity": "恒取数字三得到首项三分之一、公比六分之一的几何级数，和值为五分之二，确为阈值三的成员。",
+      "quantifiers": "lurothTerm 对任意数字函数及自然数位索引取一个级数项。级数中的逐位下界和取和值分别由成员定义绑定。",
+      "scope_and_credit": "README 第 5 行的展开式及空积说明与 Target 第 5 至 7 行逐字命中。论文第 4 页第 1.2 节定义普通吕罗特展开。https://arxiv.org/pdf/2506.12513v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零被排除，常值二的序列展开为一，故一属于阈值二的集合。阈值至少三时首项和各因子的几何上界给出小于一的和值上界。",
+      "clause": "restricted-membership",
+      "conclusion": "若 x 在论文的下界集中，重编号后的唯一展开给出成员见证。反过来，任一满足目标条件的数字序列给出原文定义的展开，故 x 在该集合中。",
+      "definitions": "Set.Ioc 0 1 给出左开右闭的单位区间。HasSum 要求实际级数和等于 x，合法数字的绝对收敛使它与原文按位相加的通常级数相符。",
+      "dependencies": "用第 4 页所述的展开唯一性、绝对收敛级数的通常求和性质，以及由几何上界提供的收敛。",
+      "hypotheses": "成员同时满足区间条件及合法展开条件。数字的原文整数域因下界 k 至少为二而可以用自然数表示。",
+      "nonvacuity": "对每个 k 至少二，常值 k 序列给出正和值，且和值至多一。所有允许的阈值都有成员可供逐项选择。",
+      "quantifiers": "对任意允许的阈值 k 和候选实数 x，要存在一个自然数索引的无限数字函数，并要求其每一位达到 k。",
+      "scope_and_credit": "README 第 5 行和 Target 第 9 至 11 行逐字命中。原文第 5 至 6 页定义 Lüroth 下界集，第 8 页强调采用无限展开。https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单项二给出直径一，严格门槛将它排除。单项三给出五分之二，也在严格门槛之外。由下确界零计算直径无需把零纳入任何加数集合。",
+      "clause": "strict-diameter",
+      "conclusion": "Lean 的一小于分式总和逐项对应 (2.1) 的表达式及原问的严格门槛，保留阈值出现的次数。",
+      "definitions": "合法序列的第 i 项至多为 1/k 乘 1/(k(k−1)) 的第 i 次方，恒取 k 达到该界，故其最大和值为 (k−1)/(k(k−1)−1)。令恒值数字趋于无穷给出下确界零。非空有限族的和集上、下确界分别为各项上、下确界之和，所以直径正是这些分式的和。",
+      "dependencies": "使用正实数分式、几何求和，以及有界非空实数集合的闵可夫斯基和的上确界与下确界相加。",
+      "hypotheses": "每个阈值至少二，故分母 k(k−1)−1 至少为一。Lean 将每项转入实数进行算术，并使用实数严格不等式。",
+      "nonvacuity": "阈值族 3、4、5、9、245 的直径和以有理数计算为 4435353227 除以 4435302905，超过一的差为 50322 除以 4435302905。",
+      "quantifiers": "有限和遍历当前 k 的全部 Fin n 索引，对每个允许的族分别检验严格直径门槛。",
+      "scope_and_credit": "README 第 15 行的严格不等式和 Target 第 16 至 17 行逐字命中。两位作者在第 7 页说明 (2.1) 左端是和集直径，并把开放问题限于严格大于一。https://arxiv.org/pdf/2506.12513v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重复阈值允许。单项没有相邻条件且无法达到严格直径门槛。满足上界的较长族仍在审查范围内，其覆盖由原定理保证。",
+      "clause": "arbitrary-spacing",
+      "conclusion": "在排序后的族上删除相邻上界，与直接允许任意阈值函数给出同一覆盖命题。若全称覆盖失败，将见证族排序后必有一对违反 (2.2) 的上界，否则定理 2.3 已保证覆盖。",
+      "definitions": "原文 (2.2) 同时要求按阈值非递减排列及相邻阈值的二次上界。有限和与逐索引成员条件在整个族的置换下保持等价。",
+      "dependencies": "使用有限和换序与有限选择函数在置换下的传递。关于反例排序后必违反上界的判断使用论文定理 2.3。",
+      "hypotheses": "全体前提是项数为正、各阈值至少二、直径和严格大于一。排序可自由进行，相邻阈值的上界无需验证。",
+      "nonvacuity": "原文示例最后一对为九和二百四十五，二百四十五超过九平方加两倍九再加二所得的一百零一。其直径严格大于一，表明新前提实际覆盖原定理未处理的族。",
+      "quantifiers": "目标对每个阈值函数 k 全称量化。对每个有限族，可以选择原排列或经任意有限索引置换得到的排列。",
+      "scope_and_credit": "README 第 15 行末句和 Target 第 14 至 19 行逐字命中。第 7 页将放宽间距的原问归于 Gravgaard 与 Lee，示例证明直径门槛无法推出 (2.2)。https://arxiv.org/pdf/2506.12513v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r 可以取零或任何整数，此时要求加数之和为整数。r 加任意整数后，可用同一组加数并调整 m。任意负实数也在量词内。",
+      "clause": "residue-coverage",
+      "conclusion": "A 加整数等于全体实数，因为一方向由每个 r 的见证给出，另一方向由加法封闭自动成立。这就是论文第 2 页的模一同余定义取右端为全体实数。",
+      "definitions": "令 A 为这些集合的闵可夫斯基和，则对任意 r 找到这样的 x 和 m 等价于 r 属于 A 加整数。若和等于 r 加 m，则 r 等于和加负 m，反向亦然。",
+      "dependencies": "使用闵可夫斯基和的成员定义、实数加法以及整数嵌入在取负下的相容性，对应论文第 2 页的整数平移约定。",
+      "hypotheses": "逐项使用对应下界集，最终等式在实数域成立。整数平移没有符号限制。该实数有限和对每个索引恰取一个加数。",
+      "nonvacuity": "取两个阈值二，直径为二。给定任意 r，先把一项取为一，再用 (0,1] 内的代表选另一项，则两项之和与 r 相差整数。",
+      "quantifiers": "前提满足后，对每个 r 都存在一整族实数加数 x。每个 x i 分别满足其成员测试，随后存在一个作用于总和的整数 m。见证可依赖 r 和阈值族。",
+      "scope_and_credit": "README 第 7 行及 Target 第 18 至 19 行逐字命中。覆盖关系延用论文第 2 页的定义，结论与定理 2.3 及其后原问的记号相同。https://arxiv.org/pdf/2506.12513v2#page=2 https://arxiv.org/pdf/2506.12513v2#page=7",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "881ee243248fb54fe022740f6f1fcdf023791cc977541fd4148d0e1ddf1e2ef3",
+  "repository": "lean4human/L4H-20261214-121558-FF89-LurothSumsetCoverageFromTotalDiameter",
+  "reviewer_operation": "site-review-kCh3QHLDi4copdHl5u3Bn8hhVtwSaDIwP5C2osi156I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结版为登记修订 1，提交 80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4。评审坐标与 HTTP 200 管理回读一致。README 第 1、5、7、11、15 行的标题、题面、来源和假设逐字等于登记及实施请求中的英文内容，登记和实施请求中的中文字段也逐字一致。冻结 Target 与实施 Target、实施请求嵌入文本及登记嵌入文本的 UTF-8 字节相同，含末尾换行，SHA-256 为 ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be。README 的 SHA-256 为 7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a。论文 PDF、摘页、来源引句与实施请求的摘要均与随附清单一致。PDF 的 SHA-256 为 108385e88928e8b80d2cad7250b86203e87bfd740decb7b167baf6efd9a922ca，实施请求为 3aa4ea0b38e957cf3ec4f22a0d2f5d8abd9bdeed68c90760932d50ba88fcd2a3。\n\n固定论文的印刷页码和 PDF 页码均为 7。该页定理 2.3 与推论 2.4 之间的原句为 “It remains unknown whether a condition of the form (2.2) is actually necessary in Theorem 2.3 when the sum in condition (2.1) is greater than 1.” 从同一 PDF 提取的第 7 页与随附摘页字节相同。合并排版换行后，引句与来源坐标及单独引句文本逐字一致。定理 2.3 的 (2.1) 采用至少一，后续原问明确取严格大于一。已证结论在同时满足 (2.1)、(2.2) 时成立。将问句取为肯定方向的全称命题，等于询问仅凭原问给定的严格直径前提是否处处覆盖模一。其否定需要一个满足前提的阈值族和一个遗漏的模一类。和集对阈值排列不变，因此可以对原问先排序再去掉相邻上界，也可以直接量化所有有限族。论文列出的 3、4、5、9、245 只见于说明定理的假设未自动成立，原文将覆盖问题留作开放。https://arxiv.org/pdf/2506.12513v2#page=7\n\n论文首页印刷署名依次为 Maiken Gravgaard、Ying Wai Lee，arXiv 版标为 17 Feb 2026。姓名、顺序、定位和日期均与冻结 README 及登记文献相符。登记将二人列为 open-question 的 authors 及 open-as-of 引文的 origin.proposers，sourceYear 2026 与所引版本一致。定理 2.3 的覆盖结论归功于二位作者。论文第 7 页、第 12 页命题 3.4 与第 35 页文献 [1] 将其所用的康托集求和工具追溯到 S. Astels 2000 年的定理 2.4。登记的开放状态截至 arXiv 第二版。随附连分数猜想 2.8 的目标与否证声明涉及有界连分数数字类的并集、闭单位区间里的补集以及零剩余类。在所核材料中，完整的吕罗特全称目标仍无解答证据。https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=7 https://arxiv.org/pdf/2506.12513v2#page=12 https://arxiv.org/pdf/2506.12513v2#page=35 https://github.com/the-omega-institute/trureturing/blob/4180091953eec0634b66744bd54bc841433bfea5/D5/S1/Depth/ContinuedFractions/GravgaardLeeZeroResidue.lean#L377-L389\n\n评审请求按 Daugherty 猜想 6.2 的实收样例核对。该请求有 HTTP 200 和 submitted 回读，披露回执的请求摘要与移除 agentDisclosure 后的规范 JSON 相符。业务请求字段与 ProblemReviewInput 一致，披露随请求交由网关处理。六组引文及 Lean 片段分别逐字连续出现在对应的冻结文件内。proposal 与 audit 的条款标识一一对应，双语 reading 各只有三个纯文字字段，disposition 为 supported，各条 verdict 为 matches，各审计理由达到 Mathesis 文本长度要求。评审基于本地冻结材料及接收规则的静态核对。",
+  "source_digest": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a",
+  "target_id": "proposition"
+}
