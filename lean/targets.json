@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-121558-FF89-LurothSumsetCoverageFromTotalDiameter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be",
+      "source": {
+        "revision": "80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
+        "path": "README.md",
+        "sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a",
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.1, printed and PDF page 7, the paragraph after Theorem 2.3 and before Corollary 2.4 that asks about the necessity of condition (2.2).",
+        "prior_credit": "Gravgaard and Lee posed this question following Theorem 2.3, where they prove coverage under both the diameter and adjacent-threshold conditions. Gravgaard 与 Lee 在定理 2.3 后提出此问，并在该定理中证明了同时满足直径及相邻下界间距条件时的覆盖结论。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 2$, let $L_{\\ge k}$ be the set of real numbers $x\\in(0,1]$ whose Lüroth digits are all at least $k$. That is, $x\\in L_{\\ge k}$ precisely when there is a sequence of integers $d_i\\ge k$ such that $$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ with the empty product equal to one.\n\nUnder the total diameter assumption, does the Minkowski sum always cover every residue class modulo one? In symbols, does $$L_{\\ge k_1}+\\cdots+L_{\\ge k_n}\\equiv\\mathbb R\\pmod 1$$ hold? Equivalently, for every $r\\in\\mathbb R$, must there exist for each $j$ a number $x_j\\in L_{\\ge k_j}$ and an integer $m$ with $\\sum_{j=1}^{n}x_j=r+m$?",
+          "title": "Modulo-one coverage of Lüroth sumsets with total diameter greater than one",
+          "value": "This asks whether the diameter of a finite sum of Lüroth sets alone guarantees modulo-one coverage when each summand has a lower bound on its digits."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，设 $L_{\\ge k}$ 由所有 $x\\in(0,1]$ 且吕罗特展开的每一位数字都至少为 $k$ 的实数组成。换言之，$x\\in L_{\\ge k}$ 当且仅当存在整数序列 $d_i\\ge k$ 使得 $$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ 其中空积取一。\n\n在给定的总直径假设下，闵可夫斯基和是否总能覆盖每个模一剩余类？即是否有 $$L_{\\ge k_1}+\\cdots+L_{\\ge k_n}\\equiv\\mathbb R\\pmod 1$$ 成立？等价地，是否对每个 $r\\in\\mathbb R$，都能为每个 $j$ 取到 $x_j\\in L_{\\ge k_j}$，并取到一个整数 $m$，使得 $\\sum_{j=1}^{n}x_j=r+m$？",
+          "title": "总直径大于一的吕罗特和集能否覆盖所有模一剩余类",
+          "value": "本题考察各加数分别限制吕罗特数字下界时，有限和集的直径是否足以保证模一全覆盖。"
+        }
+      }
+    }
+  }
 }
