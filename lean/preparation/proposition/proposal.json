@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and $k_1,\\ldots,k_n$ be integers with every $j$ satisfying $k_j\\ge 2$.",
+      "id": "threshold-family",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ k : Fin n → ℕ, (∀ i, 2 ≤ k i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ with the empty product equal to one.",
+      "id": "luroth-series",
+      "lean_fragment": "private noncomputable def lurothTerm (digits : ℕ → ℕ) (i : ℕ) : ℝ :=\n  1 / ((digits i : ℝ) * (Finset.range i).prod (fun j =>\n    (digits j : ℝ) * ((digits j : ℝ) - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 2$, let $L_{\\ge k}$ be the set of real numbers $x\\in(0,1]$ whose Lüroth digits are all at least $k$. That is, $x\\in L_{\\ge k}$ precisely when there is a sequence of integers $d_i\\ge k$ such that $$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ with the empty product equal to one.",
+      "id": "restricted-membership",
+      "lean_fragment": "private def memLurothAtLeast (k : ℕ) (x : ℝ) : Prop :=\n  x ∈ Set.Ioc (0 : ℝ) 1 ∧\n    ∃ digits : ℕ → ℕ, (∀ i, k ≤ digits i) ∧ HasSum (lurothTerm digits) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $$\\sum_{j=1}^{n}\\frac{k_j-1}{k_j(k_j-1)-1}>1.$$",
+      "id": "strict-diameter",
+      "lean_fragment": "    1 < (∑ i : Fin n, ((k i : ℝ) - 1) /\n      ((k i : ℝ) * ((k i : ℝ) - 1) - 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No restriction on the spacing between the thresholds is imposed.",
+      "id": "arbitrary-spacing",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ k : Fin n → ℕ, (∀ i, 2 ≤ k i) →\n    1 < (∑ i : Fin n, ((k i : ℝ) - 1) /\n      ((k i : ℝ) * ((k i : ℝ) - 1) - 1)) →\n    ∀ r : ℝ, ∃ x : Fin n → ℝ, (∀ i, memLurothAtLeast (k i) (x i)) ∧\n      ∃ m : ℤ, (∑ i : Fin n, x i) = r + (m : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the total diameter assumption, does the Minkowski sum always cover every residue class modulo one? In symbols, does $$L_{\\ge k_1}+\\cdots+L_{\\ge k_n}\\equiv\\mathbb R\\pmod 1$$ hold? Equivalently, for every $r\\in\\mathbb R$, must there exist for each $j$ a number $x_j\\in L_{\\ge k_j}$ and an integer $m$ with $\\sum_{j=1}^{n}x_j=r+m$?",
+      "id": "residue-coverage",
+      "lean_fragment": "    ∀ r : ℝ, ∃ x : Fin n → ℝ, (∀ i, memLurothAtLeast (k i) (x i)) ∧\n      ∃ m : ℤ, (∑ i : Fin n, x i) = r + (m : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition gives a precise statement of the question for every nonempty finite family of digit bounds. It spells out the infinite Lüroth expansion and asks for summands whose sum differs from each prescribed real number by an integer.",
+      "credit": "Maiken Gravgaard and Ying Wai Lee posed this question after Theorem 2.3 and proved coverage under the diameter and adjacent threshold conditions. Their proof uses a result of S. Astels on sums of Cantor sets.",
+      "motivation": "The diameter measures how far apart two sums can be. Gravgaard and Lee ask whether a diameter greater than one already ensures that such sums represent every residue class modulo one.",
+      "statement": "For each integer $k\\ge 2$, let $L_{\\ge k}$ be the set of real numbers $x\\in(0,1]$ whose Lüroth digits are all at least $k$. That is, $x\\in L_{\\ge k}$ precisely when there is a sequence of integers $d_i\\ge k$ such that $$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ with the empty product equal to one.\n\nUnder the total diameter assumption, does the Minkowski sum always cover every residue class modulo one? In symbols, does $$L_{\\ge k_1}+\\cdots+L_{\\ge k_n}\\equiv\\mathbb R\\pmod 1$$ hold? Equivalently, for every $r\\in\\mathbb R$, must there exist for each $j$ a number $x_j\\in L_{\\ge k_j}$ and an integer $m$ with $\\sum_{j=1}^{n}x_j=r+m$?",
+      "title": "Modulo-one coverage of Lüroth sumsets with total diameter greater than one"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题对任意非空有限组数字下界陈述此问。它明确写出无限吕罗特展开，并要求对每个给定实数找到与它相差整数的一组加数之和。",
+      "credit": "Maiken Gravgaard 与 Ying Wai Lee 在定理 2.3 后提出此问。他们证明了同时满足直径及相邻阈值间距条件时的覆盖结论，证明使用了 S. Astels 关于康托集求和的结果。",
+      "motivation": "和集直径衡量两个和最多能相距多远。Gravgaard 与 Lee 询问直径超过一时，能否由此保证这些和代表每一个模一剩余类。",
+      "statement": "对每个整数 $k\\ge 2$，设 $L_{\\ge k}$ 由所有 $x\\in(0,1]$ 且吕罗特展开的每一位数字都至少为 $k$ 的实数组成。换言之，$x\\in L_{\\ge k}$ 当且仅当存在整数序列 $d_i\\ge k$ 使得 $$x=\\sum_{i=1}^{\\infty}\\frac{1}{d_i\\prod_{\\ell=1}^{i-1}d_\\ell(d_\\ell-1)},$$ 其中空积取一。\n\n在给定的总直径假设下，闵可夫斯基和是否总能覆盖每个模一剩余类？即是否有 $$L_{\\ge k_1}+\\cdots+L_{\\ge k_n}\\equiv\\mathbb R\\pmod 1$$ 成立？等价地，是否对每个 $r\\in\\mathbb R$，都能为每个 $j$ 取到 $x_j\\in L_{\\ge k_j}$，并取到一个整数 $m$，使得 $\\sum_{j=1}^{n}x_j=r+m$？",
+      "title": "总直径大于一的吕罗特和集能否覆盖所有模一剩余类"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-121558-FF89-LurothSumsetCoverageFromTotalDiameter",
+  "review_scope": {
+    "boundary_cases": "n 等于零由正性排除。单项阈值二的直径等于一，单项阈值更大时直径小于一，均在严格前提之外。若合法族中有阈值二，对其他项任取合法加数后，阈值二的集合 (0,1] 能代表剩余的模一类。零可以作为代表元，零不能作为吕罗特加数。",
+    "correspondence": {
+      "conclusion": "每个实数 r 都有一族合法吕罗特加数，其和与 r 相差某个整数。每个加数可以独立选取满足其阈值要求的无限数字序列。",
+      "correspondence": "Fin n 把原文的一至 n 改为零至 n 减一。lurothTerm 对每一位使用恰好在该位之前的因子，HasSum 表示该级数收敛到成员实数。总直径、实数代表元和整数平移分别保持原式的严格关系、全称量词及存在量词。",
+      "definitions": "第 4 页第 1.2 节给出 (0,1] 上的唯一吕罗特展开，第 5 至 6 页定义允许数字集合及下界集。第 1 至 2 页定义闵可夫斯基和以及以整数平移表达的模一同余。第 7 页给出和集直径与 (2.1) 左端的关系。https://arxiv.org/pdf/2506.12513v2#page=2 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7",
+      "hypotheses": "对任意非空有限族，每项阈值为至少二的整数，求和所得的实数直径严格大于一。阈值允许重复和任意排列，允许排序后仍有超过 (2.2) 上界的相邻对。",
+      "reviewer": "site-review-kCh3QHLDi4copdHl5u3Bn8hhVtwSaDIwP5C2osi156I",
+      "scope": "按冻结 README、Target、管理回读和随附固定论文版本核对陈述、来源与归功。开放状态的依据截至该 arXiv 版本。静态核对覆盖语义、逐字锚点及评审请求格式。",
+      "source_statement": "Gravgaard 与 Lee 在 arXiv:2506.12513v2 第 2.1 节第 7 页，定理 2.3 后、推论 2.4 前，询问 (2.1) 的和严格大于一时形如 (2.2) 的条件是否仍有必要。冻结 README 第 5、7、11、15 行将其表为直径条件能否单独推出模一覆盖。https://arxiv.org/pdf/2506.12513v2#page=7"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用有限和积、实数序和 HasSum。语义核对还使用允许数字的几何界、论文的无限展开唯一性及其模一约定。论文定理 2.3 使用 Astels 的求和结果，并依赖相邻阈值条件。所核材料支持该版本的开放状态。",
+    "domains": "正整数 n，有限索引上的自然数阈值和实数加数，取值至少为阈值的自然数无限序列，任意实数代表元及任意整数平移。阈值和数字在共同的最低值二以上，整数域与自然数域的表示等价。",
+    "nonvacuity": "三个阈值三的直径和为五分之六。论文给出的阈值 3、4、5、9、245 的直径和为 4435353227 除以 4435302905，严格大于一，最后一对超过间距上界 101。",
+    "preparer": "site-publication-80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
+    "reviewer": "site-review-kCh3QHLDi4copdHl5u3Bn8hhVtwSaDIwP5C2osi156I",
+    "source_sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a",
+    "target_digest": "ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maiken Gravgaard",
+      "Ying Wai Lee"
+    ],
+    "locator": "Section 2.1, printed and PDF page 7, the paragraph after Theorem 2.3 and before Corollary 2.4 that asks about the necessity of condition (2.2).",
+    "path": "README.md",
+    "prior_credit": "Gravgaard and Lee posed this question following Theorem 2.3, where they prove coverage under both the diameter and adjacent-threshold conditions. Gravgaard 与 Lee 在定理 2.3 后提出此问，并在该定理中证明了同时满足直径及相邻下界间距条件时的覆盖结论。",
+    "revision": "80207bcb73c501a2916b4f3fcd5c9bc7afe15ae4",
+    "sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a"
+  },
+  "source_digest": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a",
+  "sources": {
+    "README.md": {
+      "sha256": "7d2f814f8f26b95ff7076688e442c540d15033a2b686a09732c740d51375502a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate noncomputable def lurothTerm (digits : ℕ → ℕ) (i : ℕ) : ℝ :=\n  1 / ((digits i : ℝ) * (Finset.range i).prod (fun j =>\n    (digits j : ℝ) * ((digits j : ℝ) - 1)))\n\nprivate def memLurothAtLeast (k : ℕ) (x : ℝ) : Prop :=\n  x ∈ Set.Ioc (0 : ℝ) 1 ∧\n    ∃ digits : ℕ → ℕ, (∀ i, k ≤ digits i) ∧ HasSum (lurothTerm digits) x\n\n/-- The diameter-only covering question following Theorem 2.3 of arXiv:2506.12513v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ k : Fin n → ℕ, (∀ i, 2 ≤ k i) →\n    1 < (∑ i : Fin n, ((k i : ℝ) - 1) /\n      ((k i : ℝ) * ((k i : ℝ) - 1) - 1)) →\n    ∀ r : ℝ, ∃ x : Fin n → ℝ, (∀ i, memLurothAtLeast (k i) (x i)) ∧\n      ∃ m : ℤ, (∑ i : Fin n, x i) = r + (m : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "ecbb73af49597b6729df5a879742a499154d7398cc5bf54e2fa5d45d3aafb0be"
+  },
+  "target_id": "proposition"
+}
